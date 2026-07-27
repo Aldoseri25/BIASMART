@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIA Smart Airport — Bahrain International Airport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <span class="logo-icon">✈</span>
+        <span>BIA <em>Smart</em></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home"     class="nav-link active">Home</a></li>
+        <li><a href="#features" class="nav-link">Technology</a></li>
+        <li><a href="#flights"  class="nav-link">Flights</a></li>
+        <li><a href="#checkin"  class="nav-link">Online Check-In</a></li>
+        <li><a href="#map"      class="nav-link">Terminal Map</a></li>
+        <li><a href="#support"  class="nav-link">Support</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="home">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title-simple">Welcome to BIA Smart</h1>
+      <p class="hero-sub">Revolutionizing the airport experience through innovation, efficiency, and seamless connectivity.</p>
+      <div class="hero-cta">
+        <a href="#checkin" class="btn btn-primary">✈ Online Check-In</a>
+        <a href="#flights" class="btn btn-secondary">View Flights</a>
+        <a href="#features" class="btn btn-ghost">Explore Tech</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-target="14">0</span><span class="stat-label">Airlines</span></div>
+        <div class="stat"><span class="stat-num" data-target="57">0</span><span class="stat-label">Destinations</span></div>
+        <div class="stat"><span class="stat-num" data-target="24">0</span><span class="stat-label">Hour Support</span></div>
+        <div class="stat"><span class="stat-num" data-target="99">0</span><span class="stat-label">% On-Time</span></div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ── LIVE TICKER ── -->
+  <div class="ticker-bar">
+    <div class="ticker-label">● LIVE</div>
+    <div class="ticker-track">
+      <div class="ticker-inner" id="tickerInner"></div>
+    </div>
+  </div>
+
+  <!-- ── TECHNOLOGY ── -->
+  <section class="section features-section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Smart Infrastructure</div>
+        <h2>Next-Generation Airport Technology</h2>
+        <p>BIA leads the Gulf region with AI-powered systems that reduce wait times, enhance security, and deliver a personalised experience.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feat-card feat-large" data-aos>
+          <div class="feat-icon">🛂</div>
+          <h3>Biometric Passport Control</h3>
+          <p>Facial recognition and iris scanning let you clear immigration in under 15 seconds — no queues, no stress.</p>
+          <div class="feat-tag">AI-Powered</div>
+        </div>
+        <div class="feat-card" data-aos>
+          <div class="feat-icon">🧳</div>
+          <h3>Smart Baggage Tracking</h3>
+          <p>Real-time RFID tags mean you always know where your luggage is from check-in to carousel.</p>
+        </div>
+        <div class="feat-card" data-aos>
+          <div class="feat-icon">🤖</div>
+          <h3>AI Wayfinding Robots</h3>
+          <p>Autonomous robots guide passengers to gates, lounges and services in Arabic, English, and 6 other languages.</p>
+        </div>
+        <div class="feat-card" data-aos>
+          <div class="feat-icon">📱</div>
+          <h3>Mobile Self Check-In</h3>
+          <p>Check in, choose seats, add baggage, and get your boarding pass entirely from your phone — 48 hours before departure.</p>
+        </div>
+        <div class="feat-card" data-aos>
+          <div class="feat-icon">🔒</div>
+          <h3>Advanced Security Screening</h3>
+          <p>CT scanners and AI threat-detection allow liquids and electronics to stay in bags, speeding up lanes by 40%.</p>
+        </div>
+        <div class="feat-card" data-aos>
+          <div class="feat-icon">🌐</div>
+          <h3>Free High-Speed Wi-Fi</h3>
+          <p>6 Gbps Wi-Fi 6E coverage across all terminals, lounges, and boarding gates — no passwords, no limits.</p>
+        </div>
+        <div class="feat-card" data-aos>
+          <div class="feat-icon">⚡</div>
+          <h3>Smart Queuing System</h3>
+          <p>Predictive AI redistributes passenger flow, keeping average wait time below 8 minutes.</p>
+        </div>
+        <div class="feat-card" data-aos>
+          <div class="feat-icon">🌿</div>
+          <h3>Green Energy Systems</h3>
+          <p>Solar panels and smart energy management cut the airport's carbon footprint by 35% since 2020.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FLIGHT BOARD ── -->
+  <section class="section flights-section" id="flights">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Live Information</div>
+        <h2>Flight Board</h2>
+        <p>Departures and arrivals updated in real time. Filter by airline, destination, or status.</p>
+      </div>
+      <div class="flight-controls">
+        <div class="tab-group">
+          <button class="tab-btn active" data-tab="departures">✈ Departures</button>
+          <button class="tab-btn" data-tab="arrivals">🛬 Arrivals</button>
+        </div>
+        <input type="text" id="flightSearch" class="search-input" placeholder="Search flight, airline, destination…" />
+      </div>
+      <div class="flight-table-wrap">
+        <table class="flight-table">
+          <thead>
+            <tr>
+              <th>Flight</th>
+              <th>Airline</th>
+              <th>Destination / Origin</th>
+              <th>Scheduled</th>
+              <th>Gate</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="flightTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       ONLINE CHECK-IN SECTION
+  ══════════════════════════════════ -->
+  <section class="section checkin-section" id="checkin">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Smart Check-In</div>
+        <h2>Online Check-In</h2>
+        <p>Check in from anywhere, pick your seat, and get your digital boarding pass instantly.</p>
+      </div>
+
+      <!-- STEP INDICATOR -->
+      <div class="checkin-steps">
+        <div class="step active" id="step-ind-1">
+          <div class="step-circle">1</div>
+          <span>Passenger Info</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" id="step-ind-2">
+          <div class="step-circle">2</div>
+          <span>Flight Details</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" id="step-ind-3">
+          <div class="step-circle">3</div>
+          <span>Seat Selection</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" id="step-ind-4">
+          <div class="step-circle">4</div>
+          <span>Boarding Pass</span>
+        </div>
+      </div>
+
+      <!-- FORM WRAPPER -->
+      <div class="checkin-card" id="checkinCard">
+
+        <!-- STEP 1: Passenger Info -->
+        <div class="ci-step" id="ci-step-1">
+          <h3>Passenger Details</h3>
+          <p class="ci-sub">Enter your information exactly as it appears on your ID or passport.</p>
+          <div class="ci-form-grid">
+            <div class="ci-field">
+              <label>Full Name <span class="req">*</span></label>
+              <input type="text" id="ci-name" placeholder="e.g. Ahmed Al-Dosari" autocomplete="name" />
+              <div class="ci-error" id="err-name"></div>
+            </div>
+            <div class="ci-field">
+              <label>National ID / Passport Number <span class="req">*</span></label>
+              <input type="text" id="ci-id" placeholder="e.g. 880101123 or A12345678" />
+              <div class="ci-error" id="err-id"></div>
+            </div>
+            <div class="ci-field">
+              <label>Nationality</label>
+              <select id="ci-nationality">
+                <option value="">Select nationality…</option>
+                <optgroup label="GCC / Gulf">
+                  <option value="Bahraini">Bahraini 🇧🇭</option>
+                  <option value="Saudi">Saudi 🇸🇦</option>
+                  <option value="Emirati">Emirati 🇦🇪</option>
+                  <option value="Kuwaiti">Kuwaiti 🇰🇼</option>
+                  <option value="Qatari">Qatari 🇶🇦</option>
+                  <option value="Omani">Omani 🇴🇲</option>
+                </optgroup>
+                <optgroup label="Middle East & North Africa">
+                  <option value="Egyptian">Egyptian 🇪🇬</option>
+                  <option value="Jordanian">Jordanian 🇯🇴</option>
+                  <option value="Lebanese">Lebanese 🇱🇧</option>
+                  <option value="Iraqi">Iraqi 🇮🇶</option>
+                  <option value="Syrian">Syrian 🇸🇾</option>
+                  <option value="Yemeni">Yemeni 🇾🇪</option>
+                  <option value="Moroccan">Moroccan 🇲🇦</option>
+                  <option value="Tunisian">Tunisian 🇹🇳</option>
+                  <option value="Algerian">Algerian 🇩🇿</option>
+                  <option value="Sudanese">Sudanese 🇸🇩</option>
+                  <option value="Turkish">Turkish 🇹🇷</option>
+                  <option value="Iranian">Iranian 🇮🇷</option>
+                </optgroup>
+                <optgroup label="South & Southeast Asia">
+                  <option value="Indian">Indian 🇮🇳</option>
+                  <option value="Pakistani">Pakistani 🇵🇰</option>
+                  <option value="Bangladeshi">Bangladeshi 🇧🇩</option>
+                  <option value="Sri Lankan">Sri Lankan 🇱🇰</option>
+                  <option value="Nepalese">Nepalese 🇳🇵</option>
+                  <option value="Filipino">Filipino 🇵🇭</option>
+                  <option value="Indonesian">Indonesian 🇮🇩</option>
+                  <option value="Malaysian">Malaysian 🇲🇾</option>
+                  <option value="Thai">Thai 🇹🇭</option>
+                  <option value="Vietnamese">Vietnamese 🇻🇳</option>
+                </optgroup>
+                <optgroup label="East Asia">
+                  <option value="Chinese">Chinese 🇨🇳</option>
+                  <option value="Japanese">Japanese 🇯🇵</option>
+                  <option value="South Korean">South Korean 🇰🇷</option>
+                </optgroup>
+                <optgroup label="Europe">
+                  <option value="British">British 🇬🇧</option>
+                  <option value="French">French 🇫🇷</option>
+                  <option value="German">German 🇩🇪</option>
+                  <option value="Italian">Italian 🇮🇹</option>
+                  <option value="Spanish">Spanish 🇪🇸</option>
+                  <option value="Dutch">Dutch 🇳🇱</option>
+                  <option value="Swiss">Swiss 🇨🇭</option>
+                  <option value="Russian">Russian 🇷🇺</option>
+                </optgroup>
+                <optgroup label="Americas">
+                  <option value="American">American 🇺🇸</option>
+                  <option value="Canadian">Canadian 🇨🇦</option>
+                  <option value="Brazilian">Brazilian 🇧🇷</option>
+                  <option value="Mexican">Mexican 🇲🇽</option>
+                </optgroup>
+                <optgroup label="Africa & Other">
+                  <option value="South African">South African 🇿🇦</option>
+                  <option value="Nigerian">Nigerian 🇳🇬</option>
+                  <option value="Kenyan">Kenyan 🇰🇪</option>
+                  <option value="Australian">Australian 🇦🇺</option>
+                  <option value="Other">Other</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="ci-field">
+              <label>Date of Birth</label>
+              <input type="date" id="ci-dob" />
+            </div>
+            <div class="ci-field">
+              <label>Email Address <span class="req">*</span></label>
+              <input type="email" id="ci-email" placeholder="your@email.com" />
+              <div class="ci-error" id="err-email"></div>
+            </div>
+            <div class="ci-field">
+              <label>Phone Number</label>
+              <input type="tel" id="ci-phone" placeholder="+973 XXXX XXXX" />
+            </div>
+          </div>
+          <div class="ci-actions">
+            <button class="btn btn-primary ci-next" onclick="ciNext(1)">Continue →</button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Flight Details -->
+        <div class="ci-step hidden" id="ci-step-2">
+          <h3>Flight Details</h3>
+          <p class="ci-sub">Tell us about your journey.</p>
+          <div class="ci-form-grid">
+            <div class="ci-field">
+              <label>Flight Number <span class="req">*</span></label>
+              <select id="ci-flight">
+                <option value="">Select your flight…</option>
+                <option value="GF001|Gulf Air|London Heathrow|09:25|A12">GF001 — Gulf Air → London Heathrow (09:25) Gate A12</option>
+                <option value="EK839|Emirates|Dubai DXB|10:05|B4">EK839 — Emirates → Dubai (10:05) Gate B4</option>
+                <option value="QR441|Qatar Airways|Doha DOH|10:30|B7">QR441 — Qatar Airways → Doha (10:30) Gate B7</option>
+                <option value="EY372|Etihad Airways|Abu Dhabi AUH|11:15|A8">EY372 — Etihad → Abu Dhabi (11:15) Gate A8</option>
+                <option value="GF110|Gulf Air|Cairo CAI|12:00|B3">GF110 — Gulf Air → Cairo (12:00) Gate B3</option>
+                <option value="FZ556|Fly Dubai|Dubai DXB|12:45|A5">FZ556 — Fly Dubai → Dubai (12:45) Gate A5</option>
+                <option value="WY251|Oman Air|Muscat MCT|13:20|B11">WY251 — Oman Air → Muscat (13:20) Gate B11</option>
+                <option value="SV805|Saudi Airways|Riyadh RUH|14:10|A9">SV805 — Saudi Airways → Riyadh (14:10) Gate A9</option>
+                <option value="TK782|Turkish Airlines|Istanbul IST|15:00|A14">TK782 — Turkish Airlines → Istanbul (15:00) Gate A14</option>
+                <option value="G9241|Air Arabia|Sharjah SHJ|16:30|B2">G9241 — Air Arabia → Sharjah (16:30) Gate B2</option>
+                <option value="GF205|Gulf Air|Bangkok BKK|22:00|A10">GF205 — Gulf Air → Bangkok (22:00) Gate A10</option>
+              </select>
+              <div class="ci-error" id="err-flight"></div>
+            </div>
+            <div class="ci-field">
+              <label>Travel Class <span class="req">*</span></label>
+              <select id="ci-class">
+                <option value="">Select class…</option>
+                <option value="Economy">Economy Class</option>
+                <option value="Business">Business Class</option>
+                <option value="First">First Class</option>
+              </select>
+            </div>
+            <div class="ci-field">
+              <label>Number of Bags</label>
+              <select id="ci-bags">
+                <option value="0">No checked bags</option>
+                <option value="1" selected>1 bag (23 kg)</option>
+                <option value="2">2 bags (23 kg each)</option>
+                <option value="3">3 bags</option>
+              </select>
+            </div>
+            <div class="ci-field">
+              <label>Special Requests</label>
+              <select id="ci-special">
+                <option value="None">None</option>
+                <option value="Vegetarian meal">Vegetarian meal</option>
+                <option value="Halal meal">Halal meal</option>
+                <option value="Wheelchair assistance">Wheelchair assistance</option>
+                <option value="Travelling with infant">Travelling with infant</option>
+              </select>
+            </div>
+          </div>
+          <div class="ci-actions">
+            <button class="btn btn-ghost" onclick="ciBack(2)">← Back</button>
+            <button class="btn btn-primary ci-next" onclick="ciNext(2)">Choose Seat →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Seat Selection -->
+        <div class="ci-step hidden" id="ci-step-3">
+          <h3>Select Your Seat</h3>
+          <p class="ci-sub">Click an available seat. Green = available · Red = taken · Gold = your selection.</p>
+          <div class="seat-map-wrap">
+            <div class="plane-nose">✈ Front of Aircraft</div>
+            <div class="seat-legend">
+              <span class="sl available">Available</span>
+              <span class="sl taken">Taken</span>
+              <span class="sl selected">Your Seat</span>
+              <span class="sl window-tag">Window</span>
+              <span class="sl aisle-tag">Aisle</span>
+            </div>
+            <div class="seat-map" id="seatMap"></div>
+            <div class="seat-info" id="seatInfo">No seat selected yet</div>
+          </div>
+          <div class="ci-actions">
+            <button class="btn btn-ghost" onclick="ciBack(3)">← Back</button>
+            <button class="btn btn-primary" id="confirmSeatBtn" onclick="ciNext(3)" disabled>Confirm Seat →</button>
+          </div>
+        </div>
+
+        <!-- STEP 4: BOARDING PASS -->
+        <div class="ci-step hidden" id="ci-step-4">
+          <div class="bp-success-banner">
+            <span class="bp-check">✓</span>
+            <div>
+              <strong>Check-In Successful!</strong>
+              <span>Your boarding pass is ready. Screenshot or print it before your flight.</span>
+            </div>
+          </div>
+
+          <div class="boarding-pass" id="boardingPass">
+            <!-- LEFT SECTION -->
+            <div class="bp-left">
+              <div class="bp-airline-header">
+                <span class="bp-logo-mark" id="bp-logo-mark"><span class="bp-plane-icon">✈</span></span>
+                <div>
+                  <div class="bp-airline-name" id="bp-airline">Gulf Air</div>
+                  <div class="bp-tagline">Bahrain International Airport</div>
+                </div>
+              </div>
+
+              <div class="bp-route">
+                <div class="bp-city">
+                  <div class="bp-iata">BAH</div>
+                  <div class="bp-city-name">Bahrain</div>
+                </div>
+                <div class="bp-route-line">
+                  <div class="bp-dot"></div>
+                  <div class="bp-dash-line"></div>
+                  <div class="bp-plane-mid">✈</div>
+                  <div class="bp-dash-line"></div>
+                  <div class="bp-dot"></div>
+                </div>
+                <div class="bp-city">
+                  <div class="bp-iata" id="bp-dest-iata">LHR</div>
+                  <div class="bp-city-name" id="bp-dest-city">London</div>
+                </div>
+              </div>
+
+              <div class="bp-details-grid">
+                <div class="bp-detail">
+                  <div class="bp-detail-label">Passenger</div>
+                  <div class="bp-detail-value" id="bp-name">—</div>
+                </div>
+                <div class="bp-detail">
+                  <div class="bp-detail-label">Flight</div>
+                  <div class="bp-detail-value" id="bp-flight">—</div>
+                </div>
+                <div class="bp-detail">
+                  <div class="bp-detail-label">Date</div>
+                  <div class="bp-detail-value" id="bp-date">—</div>
+                </div>
+                <div class="bp-detail">
+                  <div class="bp-detail-label">Departs</div>
+                  <div class="bp-detail-value" id="bp-time">—</div>
+                </div>
+                <div class="bp-detail">
+                  <div class="bp-detail-label">Gate</div>
+                  <div class="bp-detail-value highlight" id="bp-gate">—</div>
+                </div>
+                <div class="bp-detail">
+                  <div class="bp-detail-label">Class</div>
+                  <div class="bp-detail-value" id="bp-class">—</div>
+                </div>
+                <div class="bp-detail">
+                  <div class="bp-detail-label">Seat</div>
+                  <div class="bp-detail-value highlight" id="bp-seat">—</div>
+                </div>
+                <div class="bp-detail">
+                  <div class="bp-detail-label">Bags</div>
+                  <div class="bp-detail-value" id="bp-bags">—</div>
+                </div>
+              </div>
+
+              <div class="bp-booking-ref">
+                Booking Ref: <strong id="bp-ref">—</strong>
+              </div>
+            </div>
+
+            <!-- TEAR LINE -->
+            <div class="bp-tear">
+              <div class="bp-tear-line"></div>
+              <div class="bp-scissors">✂</div>
+              <div class="bp-tear-line"></div>
+            </div>
+
+            <!-- RIGHT SECTION (stub) -->
+            <div class="bp-right">
+              <div class="bp-qr-label">Scan at Gate</div>
+              <div class="bp-qr" id="boardingPassQR"></div>
+              <div class="bp-stub-details">
+                <div class="bp-stub-row"><span>Gate</span><strong id="bp-stub-gate">—</strong></div>
+                <div class="bp-stub-row"><span>Seat</span><strong id="bp-stub-seat">—</strong></div>
+                <div class="bp-stub-row"><span>Flight</span><strong id="bp-stub-flight">—</strong></div>
+                <div class="bp-stub-row"><span>Time</span><strong id="bp-stub-time">—</strong></div>
+              </div>
+              <div class="bp-barcode">
+                <canvas id="barcodeCanvas" width="160" height="50"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="ci-actions bp-actions">
+            <button class="btn btn-primary" onclick="window.print()">🖨️ Print Boarding Pass</button>
+            <button class="btn btn-secondary" onclick="resetCheckin()">← New Check-In</button>
+          </div>
+        </div>
+
+      </div><!-- end checkin-card -->
+    </div>
+  </section>
+
+  <!-- ── TERMINAL MAP ── -->
+  <section class="section map-section" id="map">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Navigate the Airport</div>
+        <h2>Terminal Map</h2>
+        <p>Interactive maps of all terminals. Click any hotspot for detailed information.</p>
+      </div>
+      <div class="map-tabs">
+        <button class="map-tab-btn active" data-map="departures">Departures Hall</button>
+        <button class="map-tab-btn" data-map="arrivals">Arrivals Hall</button>
+        <button class="map-tab-btn" data-map="overview">Airport Overview</button>
+      </div>
+      <div class="map-container">
+        <!-- Departures -->
+        <div class="map-panel active" id="map-departures">
+          <div class="map-image-wrap svg-map-wrap">
+            <svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg" class="svg-map">
+              <defs>
+                <linearGradient id="depFloorGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fbf7ee"/>
+                  <stop offset="100%" stop-color="#f4ecda"/>
+                </linearGradient>
+                <linearGradient id="depHeaderGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#1a2840"/>
+                  <stop offset="100%" stop-color="#2c3e60"/>
+                </linearGradient>
+                <linearGradient id="zoneGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#eef1f8"/>
+                  <stop offset="100%" stop-color="#dde2ef"/>
+                </linearGradient>
+                <linearGradient id="gateGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#8f7cd6"/>
+                  <stop offset="100%" stop-color="#7a5fd0"/>
+                </linearGradient>
+                <filter id="depShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1a2a55" flood-opacity="0.12"/>
+                </filter>
+              </defs>
+
+              <rect width="900" height="500" fill="url(#depFloorGrad)" rx="10"/>
+              <!-- floor tile texture -->
+              <g opacity="0.3" stroke="#d8cba8" stroke-width="1">
+                <line x1="0" y1="105" x2="900" y2="105"/>
+                <line x1="0" y1="345" x2="900" y2="345"/>
+                <line x1="150" y1="20" x2="150" y2="460"/>
+                <line x1="450" y1="20" x2="450" y2="460"/>
+                <line x1="750" y1="20" x2="750" y2="460"/>
+              </g>
+
+              <!-- Outer terminal outline -->
+              <rect x="24" y="18" width="852" height="440" rx="14" fill="none" stroke="#c9b98a" stroke-width="2"/>
+
+              <!-- Header band -->
+              <rect x="44" y="34" width="812" height="60" rx="10" fill="url(#depHeaderGrad)" filter="url(#depShadow)"/>
+              <text x="450" y="60" text-anchor="middle" fill="#fff" font-size="16" font-family="Syne,sans-serif" font-weight="800" letter-spacing="1">DEPARTURES HALL</text>
+              <text x="450" y="80" text-anchor="middle" fill="#c9a84c" font-size="10.5" font-family="DM Sans,sans-serif">Check-In · Food &amp; Retail · Boarding Gates</text>
+
+              <!-- Check-in Zone B (left) -->
+              <g filter="url(#depShadow)">
+                <rect x="60" y="120" width="340" height="150" rx="12" fill="url(#zoneGrad)" stroke="#aebbe8" stroke-width="1.5"/>
+              </g>
+              <text x="230" y="148" text-anchor="middle" fill="#26407a" font-size="15" font-family="Syne,sans-serif" font-weight="800">CHECK-IN ZONE B</text>
+              <text x="230" y="165" text-anchor="middle" fill="#6b7488" font-size="10" font-family="DM Sans,sans-serif">Gulf Air · Oman Air · flydubai</text>
+              <!-- counter desks -->
+              <g fill="#fff" stroke="#b7c1e0" stroke-width="1.2">
+                <rect x="78"  y="182" width="46" height="66" rx="4"/>
+                <rect x="132" y="182" width="46" height="66" rx="4"/>
+                <rect x="186" y="182" width="46" height="66" rx="4"/>
+                <rect x="240" y="182" width="46" height="66" rx="4"/>
+                <rect x="294" y="182" width="46" height="66" rx="4"/>
+              </g>
+              <text x="230" y="260" text-anchor="middle" fill="#8892ab" font-size="9.5" font-family="DM Sans,sans-serif">Open 3 hrs before departure</text>
+
+              <!-- Check-in Zone A (right) -->
+              <g filter="url(#depShadow)">
+                <rect x="500" y="120" width="340" height="150" rx="12" fill="url(#zoneGrad)" stroke="#aebbe8" stroke-width="1.5"/>
+              </g>
+              <text x="670" y="148" text-anchor="middle" fill="#26407a" font-size="15" font-family="Syne,sans-serif" font-weight="800">CHECK-IN ZONE A</text>
+              <text x="670" y="165" text-anchor="middle" fill="#6b7488" font-size="10" font-family="DM Sans,sans-serif">Emirates · Qatar Airways · Etihad · Saudia</text>
+              <g fill="#fff" stroke="#b7c1e0" stroke-width="1.2">
+                <rect x="518" y="182" width="46" height="66" rx="4"/>
+                <rect x="572" y="182" width="46" height="66" rx="4"/>
+                <rect x="626" y="182" width="46" height="66" rx="4"/>
+                <rect x="680" y="182" width="46" height="66" rx="4"/>
+                <rect x="734" y="182" width="46" height="66" rx="4"/>
+              </g>
+              <text x="670" y="260" text-anchor="middle" fill="#8892ab" font-size="9.5" font-family="DM Sans,sans-serif">Self check-in kiosks available</text>
+
+              <!-- Central kiosks: coffee + snacks -->
+              <g filter="url(#depShadow)">
+                <rect x="410" y="125" width="80" height="55" rx="10" fill="#e6f6f2" stroke="#15a394" stroke-width="1.5"/>
+              </g>
+              <text x="450" y="150" text-anchor="middle" font-size="18">☕</text>
+              <text x="450" y="168" text-anchor="middle" fill="#0d7a6c" font-size="9" font-family="DM Sans,sans-serif" font-weight="700">Coffee</text>
+
+              <g filter="url(#depShadow)">
+                <rect x="410" y="192" width="80" height="55" rx="10" fill="#fbf3de" stroke="#c9982f" stroke-width="1.5"/>
+              </g>
+              <text x="450" y="217" text-anchor="middle" font-size="18">🍟</text>
+              <text x="450" y="235" text-anchor="middle" fill="#8a6a1a" font-size="9" font-family="DM Sans,sans-serif" font-weight="700">Snacks</text>
+
+              <!-- Baggage services desk -->
+              <g filter="url(#depShadow)">
+                <rect x="390" y="290" width="120" height="60" rx="10" fill="#e4edfb" stroke="#2f7de0" stroke-width="1.5"/>
+              </g>
+              <text x="450" y="316" text-anchor="middle" font-size="18">🧳</text>
+              <text x="450" y="334" text-anchor="middle" fill="#1a4fa0" font-size="9.5" font-family="DM Sans,sans-serif" font-weight="700">Baggage Services</text>
+
+              <!-- Concourse label -->
+              <text x="450" y="382" text-anchor="middle" fill="#8a7a4a" font-size="11" font-family="DM Sans,sans-serif" font-weight="600">▲ TO SECURITY &amp; BOARDING GATES ▲</text>
+
+              <!-- Entry gates row -->
+              <g filter="url(#depShadow)">
+                <rect x="140" y="400" width="140" height="70" rx="10" fill="url(#gateGrad)"/>
+                <rect x="300" y="400" width="140" height="70" rx="10" fill="url(#gateGrad)"/>
+                <rect x="460" y="400" width="140" height="70" rx="10" fill="url(#gateGrad)"/>
+                <rect x="620" y="400" width="140" height="70" rx="10" fill="url(#gateGrad)"/>
+              </g>
+              <text x="210" y="428" text-anchor="middle" fill="#fff" font-size="15" font-family="Syne,sans-serif" font-weight="800">Gate 4</text>
+              <text x="210" y="446" text-anchor="middle" fill="#e6e0fa" font-size="9" font-family="DM Sans,sans-serif">Accessible entrance · Taxi rank</text>
+
+              <text x="370" y="428" text-anchor="middle" fill="#fff" font-size="15" font-family="Syne,sans-serif" font-weight="800">Gate 3</text>
+              <text x="370" y="446" text-anchor="middle" fill="#e6e0fa" font-size="9" font-family="DM Sans,sans-serif">Bus stop · Car rental pick-up</text>
+
+              <text x="530" y="428" text-anchor="middle" fill="#fff" font-size="15" font-family="Syne,sans-serif" font-weight="800">Gate 2</text>
+              <text x="530" y="446" text-anchor="middle" fill="#e6e0fa" font-size="9" font-family="DM Sans,sans-serif">Rideshare · Accessible parking</text>
+
+              <text x="690" y="428" text-anchor="middle" fill="#fff" font-size="15" font-family="Syne,sans-serif" font-weight="800">Gate 1</text>
+              <text x="690" y="446" text-anchor="middle" fill="#e6e0fa" font-size="9" font-family="DM Sans,sans-serif">VIP entrance · Limousine service</text>
+            </svg>
+            <button class="hotspot" style="left:26%;top:39%" data-info="Check-in Zone B — Gulf Air, Oman Air, Fly Dubai. Open 3 hrs before departure.">B</button>
+            <button class="hotspot" style="left:74%;top:39%" data-info="Check-in Zone A — Emirates, Qatar Airways, Etihad, Saudi Airways. Self check-in kiosks available.">A</button>
+            <button class="hotspot hs-green" style="left:50%;top:31%" data-info="Starbucks Coffee — Open 04:00–23:00. Free Wi-Fi hotspot.">☕</button>
+            <button class="hotspot hs-yellow" style="left:50%;top:43%" data-info="Crispy — Local food & snacks. Open all hours.">🍟</button>
+            <button class="hotspot hs-blue" style="left:50%;top:63%" data-info="Baggage Services Desk — Lost & found, oversize baggage, RFID tag collection.">🧳</button>
+            <button class="hotspot hs-purple" style="left:23%;top:83%" data-info="Entry Gate 4 — Passenger drop-off, accessible entrance, taxi rank.">4</button>
+            <button class="hotspot hs-purple" style="left:41%;top:83%" data-info="Entry Gate 3 — Passenger drop-off, bus stop, car rental pick-up.">3</button>
+            <button class="hotspot hs-purple" style="left:59%;top:83%" data-info="Entry Gate 2 — Passenger drop-off, rideshare zone, accessible parking.">2</button>
+            <button class="hotspot hs-purple" style="left:77%;top:83%" data-info="Entry Gate 1 — VIP entrance, premium parking, limousine service.">1</button>
+            <div class="hotspot-tooltip" id="hotspotTooltip"></div>
+          </div>
+          <div class="map-legend">
+            <div class="legend-item"><span class="leg-dot ld-gray"></span>Check-in Counters</div>
+            <div class="legend-item"><span class="leg-dot ld-green"></span>Food & Beverage</div>
+            <div class="legend-item"><span class="leg-dot ld-yellow"></span>Retail / Services</div>
+            <div class="legend-item"><span class="leg-dot ld-blue"></span>Baggage Services</div>
+            <div class="legend-item"><span class="leg-dot ld-purple"></span>Entry / Exit Gates</div>
+          </div>
+        </div>
+        <!-- Arrivals -->
+        <div class="map-panel" id="map-arrivals">
+          <div class="map-image-wrap svg-map-wrap">
+            <svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg" class="svg-map">
+              <defs>
+                <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f7f9ff"/>
+                  <stop offset="100%" stop-color="#e9eefc"/>
+                </linearGradient>
+                <linearGradient id="immGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#3a5fc4"/>
+                  <stop offset="100%" stop-color="#5b7fd4"/>
+                </linearGradient>
+                <linearGradient id="customsGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#2f8f6b"/>
+                  <stop offset="100%" stop-color="#4aa988"/>
+                </linearGradient>
+                <radialGradient id="beltShine" cx="50%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1a2a55" flood-opacity="0.12"/>
+                </filter>
+              </defs>
+
+              <rect width="900" height="500" fill="url(#floorGrad)" rx="10"/>
+              <!-- floor tile texture -->
+              <g opacity="0.35" stroke="#c9d4ee" stroke-width="1">
+                <line x1="0" y1="140" x2="900" y2="140"/>
+                <line x1="0" y1="345" x2="900" y2="345"/>
+                <line x1="150" y1="20" x2="150" y2="345"/>
+                <line x1="450" y1="20" x2="450" y2="345"/>
+                <line x1="750" y1="20" x2="750" y2="345"/>
+              </g>
+
+              <!-- Outer terminal outline -->
+              <rect x="24" y="18" width="852" height="330" rx="14" fill="none" stroke="#aebbe8" stroke-width="2"/>
+
+              <!-- Immigration band -->
+              <rect x="44" y="34" width="812" height="68" rx="10" fill="url(#immGrad)" filter="url(#softShadow)"/>
+              <text x="450" y="62" text-anchor="middle" fill="#fff" font-size="16" font-family="Syne,sans-serif" font-weight="800" letter-spacing="1">IMMIGRATION &amp; PASSPORT CONTROL</text>
+              <text x="450" y="82" text-anchor="middle" fill="#dbe3fb" font-size="10.5" font-family="DM Sans,sans-serif">Biometric e-Gates · Manual Counters · Fast-Track Lane</text>
+              <!-- e-gate icons -->
+              <g fill="#fff" opacity="0.85">
+                <rect x="90" y="44" width="16" height="46" rx="3"/>
+                <rect x="112" y="44" width="16" height="46" rx="3"/>
+                <rect x="134" y="44" width="16" height="46" rx="3"/>
+                <rect x="722" y="44" width="16" height="46" rx="3"/>
+                <rect x="744" y="44" width="16" height="46" rx="3"/>
+                <rect x="766" y="44" width="16" height="46" rx="3"/>
+              </g>
+
+              <!-- Info desk -->
+              <rect x="395" y="116" width="110" height="34" rx="8" fill="#f5c842" filter="url(#softShadow)"/>
+              <text x="450" y="138" text-anchor="middle" fill="#4a3500" font-size="12" font-family="DM Sans,sans-serif" font-weight="700">ℹ Information Desk</text>
+
+              <!-- Baggage carousels -->
+              <g filter="url(#softShadow)">
+                <ellipse cx="180" cy="230" rx="120" ry="54" fill="#dde6fb" stroke="#7090d0" stroke-width="9"/>
+                <ellipse cx="180" cy="230" rx="120" ry="54" fill="url(#beltShine)"/>
+              </g>
+              <text x="180" y="222" text-anchor="middle" fill="#26407a" font-size="13" font-family="Syne,sans-serif" font-weight="800">Carousel 1</text>
+              <text x="180" y="240" text-anchor="middle" fill="#5a70b0" font-size="10.5" font-family="DM Sans,sans-serif">GF · WY · FZ</text>
+
+              <g filter="url(#softShadow)">
+                <ellipse cx="450" cy="230" rx="120" ry="54" fill="#dde6fb" stroke="#7090d0" stroke-width="9"/>
+                <ellipse cx="450" cy="230" rx="120" ry="54" fill="url(#beltShine)"/>
+              </g>
+              <text x="450" y="222" text-anchor="middle" fill="#26407a" font-size="13" font-family="Syne,sans-serif" font-weight="800">Carousel 2</text>
+              <text x="450" y="240" text-anchor="middle" fill="#5a70b0" font-size="10.5" font-family="DM Sans,sans-serif">EK · QR · EY</text>
+
+              <g filter="url(#softShadow)">
+                <ellipse cx="720" cy="230" rx="120" ry="54" fill="#dde6fb" stroke="#7090d0" stroke-width="9"/>
+                <ellipse cx="720" cy="230" rx="120" ry="54" fill="url(#beltShine)"/>
+              </g>
+              <text x="720" y="222" text-anchor="middle" fill="#26407a" font-size="13" font-family="Syne,sans-serif" font-weight="800">Carousel 3</text>
+              <text x="720" y="240" text-anchor="middle" fill="#5a70b0" font-size="10.5" font-family="DM Sans,sans-serif">SV · XY · TK</text>
+
+              <!-- Trolleys decoration -->
+              <g stroke="#9fb0d8" stroke-width="2" fill="none" opacity="0.6">
+                <rect x="340" y="290" width="14" height="10" rx="1"/>
+                <circle cx="343" cy="302" r="2.5" fill="#9fb0d8" stroke="none"/>
+                <circle cx="351" cy="302" r="2.5" fill="#9fb0d8" stroke="none"/>
+              </g>
+
+              <!-- Customs band -->
+              <rect x="44" y="298" width="812" height="50" rx="10" fill="url(#customsGrad)" filter="url(#softShadow)"/>
+              <text x="450" y="328" text-anchor="middle" fill="#fff" font-size="14" font-family="Syne,sans-serif" font-weight="800" letter-spacing="1">CUSTOMS CLEARANCE</text>
+
+              <!-- Exit -->
+              <text x="450" y="372" text-anchor="middle" fill="#5870a8" font-size="11.5" font-family="DM Sans,sans-serif" font-weight="600">▼ EXIT · MEET &amp; GREET · GROUND TRANSPORT ▼</text>
+
+              <!-- Ground transport row -->
+              <g filter="url(#softShadow)">
+                <rect x="60" y="392" width="180" height="86" rx="10" fill="#fff"/>
+                <rect x="250" y="392" width="180" height="86" rx="10" fill="#fff"/>
+                <rect x="440" y="392" width="180" height="86" rx="10" fill="#fff"/>
+                <rect x="630" y="392" width="210" height="86" rx="10" fill="#fff"/>
+              </g>
+              <text x="150" y="426" text-anchor="middle" font-size="20">🚕</text>
+              <text x="150" y="452" text-anchor="middle" fill="#26407a" font-size="12" font-family="Syne,sans-serif" font-weight="700">Taxi Rank</text>
+              <text x="150" y="467" text-anchor="middle" fill="#7a89b5" font-size="9.5" font-family="DM Sans,sans-serif">Metered · 24/7</text>
+
+              <text x="340" y="426" text-anchor="middle" font-size="20">🚗</text>
+              <text x="340" y="452" text-anchor="middle" fill="#26407a" font-size="12" font-family="Syne,sans-serif" font-weight="700">Rideshare</text>
+              <text x="340" y="467" text-anchor="middle" fill="#7a89b5" font-size="9.5" font-family="DM Sans,sans-serif">Uber · Careem</text>
+
+              <text x="530" y="426" text-anchor="middle" font-size="20">🚌</text>
+              <text x="530" y="452" text-anchor="middle" fill="#26407a" font-size="12" font-family="Syne,sans-serif" font-weight="700">Bus Stop</text>
+              <text x="530" y="467" text-anchor="middle" fill="#7a89b5" font-size="9.5" font-family="DM Sans,sans-serif">Routes 1 · 5 · 12A</text>
+
+              <text x="735" y="426" text-anchor="middle" font-size="20">🏨</text>
+              <text x="735" y="452" text-anchor="middle" fill="#26407a" font-size="12" font-family="Syne,sans-serif" font-weight="700">Hotel Shuttle</text>
+              <text x="735" y="467" text-anchor="middle" fill="#7a89b5" font-size="9.5" font-family="DM Sans,sans-serif">Novotel · Diplomat</text>
+            </svg>
+            <button class="hotspot hs-blue" style="left:20%;top:46%" data-info="Carousel 1 — Gulf Air, Oman Air, flydubai. RFID tracking. Avg delivery: 12 min.">1</button>
+            <button class="hotspot hs-blue" style="left:50%;top:46%" data-info="Carousel 2 — Emirates, Qatar Airways, Etihad. Priority tag available.">2</button>
+            <button class="hotspot hs-blue" style="left:80%;top:46%" data-info="Carousel 3 — Saudia, Flynas, Turkish Airlines. Smart RFID labels.">3</button>
+            <button class="hotspot hs-yellow" style="left:50%;top:27%" data-info="Information Desk — 24/7 assistance, lost & found, translation, wheelchair requests.">ℹ</button>
+            <div class="hotspot-tooltip" id="hotspotTooltip2"></div>
+          </div>
+          <div class="map-legend">
+            <div class="legend-item"><span class="leg-dot ld-blue2"></span>Immigration</div>
+            <div class="legend-item"><span class="leg-dot ld-blue"></span>Baggage Carousels</div>
+            <div class="legend-item"><span class="leg-dot ld-teal"></span>Customs</div>
+            <div class="legend-item"><span class="leg-dot ld-yellow"></span>Information / Services</div>
+          </div>
+        </div>
+        <!-- Overview -->
+        <div class="map-panel" id="map-overview">
+          <div class="map-image-wrap svg-map-wrap">
+            <svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" class="svg-map">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#bcdcfb"/>
+                  <stop offset="100%" stop-color="#dcebfc"/>
+                </linearGradient>
+                <linearGradient id="depGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#5b7fd4"/>
+                  <stop offset="100%" stop-color="#7a9aea"/>
+                </linearGradient>
+                <linearGradient id="arrGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2f8f6b"/>
+                  <stop offset="100%" stop-color="#4fb38e"/>
+                </linearGradient>
+                <filter id="ovShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1a2a55" flood-opacity="0.15"/>
+                </filter>
+              </defs>
+
+              <rect width="900" height="560" fill="#eef2fc" rx="10"/>
+
+              <!-- Apron / sky -->
+              <rect x="0" y="0" width="900" height="115" fill="url(#skyGrad)"/>
+              <text x="450" y="30" text-anchor="middle" fill="#3a6090" font-size="11.5" font-family="DM Sans,sans-serif" font-weight="600" letter-spacing="1">APRON · TAXIWAYS · RUNWAY 12L / 30R</text>
+              <!-- runway markings -->
+              <g stroke="#fff" stroke-width="3" stroke-dasharray="14,10" opacity="0.7">
+                <line x1="60" y1="95" x2="840" y2="95"/>
+              </g>
+              <!-- little plane icons on apron -->
+              <text x="130" y="65" font-size="22" transform="rotate(90 130 65)">✈</text>
+              <text x="330" y="65" font-size="22" transform="rotate(90 330 65)">✈</text>
+              <text x="570" y="65" font-size="22" transform="rotate(90 570 65)">✈</text>
+              <text x="770" y="65" font-size="22" transform="rotate(90 770 65)">✈</text>
+
+              <!-- Jetway bridges -->
+              <g fill="#9db8e4" filter="url(#ovShadow)">
+                <rect x="105" y="100" width="34" height="34" rx="4"/>
+                <rect x="305" y="100" width="34" height="34" rx="4"/>
+                <rect x="545" y="100" width="34" height="34" rx="4"/>
+                <rect x="745" y="100" width="34" height="34" rx="4"/>
+              </g>
+
+              <!-- Main terminal building -->
+              <rect x="40" y="145" width="820" height="210" rx="14" fill="#fff" stroke="#c3cdec" stroke-width="2" filter="url(#ovShadow)"/>
+
+              <!-- Departures zone -->
+              <rect x="58" y="163" width="380" height="174" rx="10" fill="url(#depGrad)" opacity="0.92"/>
+              <text x="248" y="245" text-anchor="middle" fill="#fff" font-size="20" font-family="Syne,sans-serif" font-weight="800" letter-spacing="1">DEPARTURES</text>
+              <text x="248" y="267" text-anchor="middle" fill="#e3eaff" font-size="11.5" font-family="DM Sans,sans-serif">Check-in · Security · Gates A &amp; B</text>
+              <text x="248" y="200" text-anchor="middle" font-size="26">🛫</text>
+
+              <!-- Arrivals zone -->
+              <rect x="462" y="163" width="380" height="174" rx="10" fill="url(#arrGrad)" opacity="0.92"/>
+              <text x="652" y="245" text-anchor="middle" fill="#fff" font-size="20" font-family="Syne,sans-serif" font-weight="800" letter-spacing="1">ARRIVALS</text>
+              <text x="652" y="267" text-anchor="middle" fill="#e3fbf2" font-size="11.5" font-family="DM Sans,sans-serif">Immigration · Baggage · Customs</text>
+              <text x="652" y="200" text-anchor="middle" font-size="26">🛬</text>
+
+              <!-- Transit connector -->
+              <rect x="434" y="163" width="32" height="174" fill="#f5c842"/>
+              <text x="450" y="270" text-anchor="middle" fill="#4a3500" font-size="9.5" font-family="DM Sans,sans-serif" font-weight="700" transform="rotate(-90,450,270)" letter-spacing="1">TRANSIT</text>
+
+              <!-- Roads -->
+              <rect x="0" y="365" width="900" height="32" fill="#aebbdf"/>
+              <text x="450" y="386" text-anchor="middle" fill="#fff" font-size="11.5" font-family="DM Sans,sans-serif" font-weight="600" letter-spacing="0.5">ARRIVALS ROAD</text>
+              <rect x="0" y="400" width="900" height="32" fill="#8d9bc6"/>
+              <text x="450" y="421" text-anchor="middle" fill="#fff" font-size="11.5" font-family="DM Sans,sans-serif" font-weight="600" letter-spacing="0.5">DEPARTURES ROAD</text>
+
+              <!-- Service cards -->
+              <g filter="url(#ovShadow)">
+                <rect x="55" y="445" width="185" height="92" rx="12" fill="#fff"/>
+                <rect x="258" y="445" width="185" height="92" rx="12" fill="#fff"/>
+                <rect x="461" y="445" width="185" height="92" rx="12" fill="#fff"/>
+                <rect x="664" y="445" width="185" height="92" rx="12" fill="#fff"/>
+              </g>
+              <text x="147" y="480" text-anchor="middle" font-size="22">🚗</text>
+              <text x="147" y="505" text-anchor="middle" fill="#26407a" font-size="13" font-family="Syne,sans-serif" font-weight="700">Parking</text>
+              <text x="147" y="522" text-anchor="middle" fill="#7a89b5" font-size="10" font-family="DM Sans,sans-serif">P1–P4 · Smart Pay</text>
+
+              <text x="350" y="480" text-anchor="middle" font-size="22">🚕</text>
+              <text x="350" y="505" text-anchor="middle" fill="#26407a" font-size="13" font-family="Syne,sans-serif" font-weight="700">Taxi / Ride</text>
+              <text x="350" y="522" text-anchor="middle" fill="#7a89b5" font-size="10" font-family="DM Sans,sans-serif">Uber · Careem · Official</text>
+
+              <text x="553" y="480" text-anchor="middle" font-size="22">🚌</text>
+              <text x="553" y="505" text-anchor="middle" fill="#26407a" font-size="13" font-family="Syne,sans-serif" font-weight="700">Bus</text>
+              <text x="553" y="522" text-anchor="middle" fill="#7a89b5" font-size="10" font-family="DM Sans,sans-serif">Routes 1, 5, 12A, Express</text>
+
+              <text x="756" y="480" text-anchor="middle" font-size="22">🏨</text>
+              <text x="756" y="505" text-anchor="middle" fill="#26407a" font-size="13" font-family="Syne,sans-serif" font-weight="700">Hotels</text>
+              <text x="756" y="522" text-anchor="middle" fill="#7a89b5" font-size="10" font-family="DM Sans,sans-serif">Novotel · Diplomat · Gulf</text>
+
+              <!-- Compass -->
+              <g transform="translate(845,30)" opacity="0.75">
+                <circle r="16" fill="#fff" stroke="#7a89b5" stroke-width="1.5"/>
+                <text y="-4" text-anchor="middle" font-size="11" fill="#3a5090" font-weight="700">N</text>
+                <path d="M0 -10 L4 2 L0 -2 L-4 2 Z" fill="#3a5090"/>
+              </g>
+            </svg>
+          </div>
+          <div class="map-legend">
+            <div class="legend-item"><span class="leg-dot ld-blue2"></span>Departures Zone</div>
+            <div class="legend-item"><span class="leg-dot ld-teal"></span>Arrivals Zone</div>
+            <div class="legend-item"><span class="leg-dot ld-yellow"></span>Transit / Transfer</div>
+            <div class="legend-item"><span class="leg-dot ld-gray"></span>Ground Transport</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SUPPORT ── -->
+  <section class="section support-section" id="support">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Always Here For You</div>
+        <h2>24 / 7 Passenger Support</h2>
+        <p>Real human agents are on hand around the clock for any question, big or small.</p>
+      </div>
+      <div class="support-grid">
+        <div class="support-card">
+          <div class="s-icon">📞</div>
+          <h3>Call Centre</h3>
+          <p>Speak directly with a BIA agent any time of day or night.</p>
+          <a href="tel:+97317339339" class="support-link">+973 17 339 339</a>
+        </div>
+        <div class="support-card">
+          <div class="s-icon">📧</div>
+          <h3>Email Us</h3>
+          <p>Non-urgent queries, baggage claims, and feedback. Response within 2 hours.</p>
+          <a href="mailto:support@bia.smart.bh" class="support-link">support@bia.smart.bh</a>
+        </div>
+        <div class="support-card">
+          <div class="s-icon">🛎️</div>
+          <h3>Help Desk</h3>
+          <p>Visit our Information Desks in the Departures and Arrivals halls for in-person assistance.</p>
+          <span class="support-link">Open 24 hours</span>
+        </div>
+        <div class="support-card">
+          <div class="s-icon">💬</div>
+          <h3>WhatsApp</h3>
+          <p>Message our support team directly for quick answers on the go.</p>
+          <a href="#" class="support-link">+973 3300 0000</a>
+        </div>
+      </div>
+      <div class="faq-wrap">
+        <h3 class="faq-title">Frequently Asked Questions</h3>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">✈ BIA <em>Smart</em></div>
+        <p>Bahrain International Airport — Smart Technology Platform. Connecting the Kingdom to the world.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Twitter">𝕏</a>
+          <a href="#" aria-label="Instagram">📸</a>
+          <a href="#" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#features">Technology</a></li>
+          <li><a href="#flights">Flight Board</a></li>
+          <li><a href="#checkin">Online Check-In</a></li>
+          <li><a href="#map">Terminal Map</a></li>
+          <li><a href="#support">Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Lounge Access</a></li>
+          <li><a href="#">Parking</a></li>
+          <li><a href="#">Ground Transport</a></li>
+          <li><a href="#">Lost &amp; Found</a></li>
+          <li><a href="#">Special Assistance</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>📍 Bahrain International Airport, Muharraq, Kingdom of Bahrain</p>
+        <p>📞 <a href="tel:+97317339339">+973 17 339 339</a></p>
+        <p>📧 <a href="mailto:support@bia.smart.bh">support@bia.smart.bh</a></p>
+        <p>🕐 Open 24 hours, 7 days a week</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 BIA Smart Airport Technology Platform. All rights reserved. | Designed &amp; Developed by <strong>Mr.Dos</strong> | Course: Web Techniques &amp; Tools</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
